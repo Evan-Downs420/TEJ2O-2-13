@@ -5,4 +5,8 @@
  * This program ...
 */
 
-basic.showString('Hello, World!')
+// variable
+const strip = neopixel.create(DigitalPin.P16, 4, NeoPixelMode.RGB)
+const countdown = 4
+
+//
