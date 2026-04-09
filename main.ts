@@ -7,24 +7,29 @@
 
 // variable
 const strip = neopixel.create(DigitalPin.P16, 4, NeoPixelMode.RGB)
-let countdown = 4
+let counter = 4
 
 basic.showIcon(IconNames.Happy)
 
 // button a
 input.onButtonPressed(Button.A, function(){
-    while (countdown >= 0) {
+    while (counter >= 0) {
+        strip.clear()
+
+        // display number
+        let displayValue = 4 - counter
 
         // show neopixels
-        strip.range(0, countdown).showColor(neopixel.colors(NeoPixelColors.Violet))
-        basic.showNumber(countdown)
+        strip.range(0, counter).showColor(neopixel.colors(NeoPixelColors.Violet))
+        basic.showNumber(counter)
 
         basic.pause(1000)
 
         // change showNumber
-        countdown = countdown - 1
+        counter = counter - 1
     }
 
+    // clear screen
     strip.clear()
     strip.show()
     basic.clearScreen()
